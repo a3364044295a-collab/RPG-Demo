@@ -22,6 +22,8 @@ public class Skill_ReleaseData
     public Skill_SpawnObj SpawnObj;
     //技能音效
     public AudioClip AudioClip;
+    //技能旋转
+    public bool CanRotate;
 }
 
 /// <summary>
@@ -43,14 +45,7 @@ public class SkillAttackData
     public AudioClip AudioClip;
 
     [Header("命中效果")]
-    [Tooltip("伤害数值")]
-    public float DamgeValue;
-    [Tooltip("硬直时间")]
-    public float HardTime;
-    [Tooltip("击退程度")]
-    public Vector3 RepelVelocity;
-    [Tooltip("击飞击退的过渡时间")]
-    public float RepelTime;
+    public Skill_HitData HitData;
     [Tooltip("屏幕震动")]
     public float ScreenImpulseValue;
     [Tooltip("色差效果")]
@@ -61,6 +56,24 @@ public class SkillAttackData
     public float ScaleTime;
     [Tooltip("命中效果")]
     public SkillHitEFConfig SkillHitEFConfig;
+}
+
+/// <summary>
+/// 技能命中数据
+/// </summary>
+[Serializable]
+public class Skill_HitData
+{
+    [Tooltip("伤害数值")]
+    public float DamgeValue;
+    [Tooltip("硬直时间")]
+    public float HardTime;
+    [Tooltip("击退程度")]
+    public Vector3 RepelVelocity;
+    [Tooltip("击飞击退的过渡时间")]
+    public float RepelTime;
+    [Tooltip("是否击倒")]
+    public bool Dowm;
 }
 
 /// <summary>

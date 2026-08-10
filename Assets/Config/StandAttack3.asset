@@ -24,9 +24,10 @@ MonoBehaviour:
       Time: 0
       SkipTime: 0
     AudioClip: {fileID: 0}
+    CanRotate: 1
   AttackData:
   - AttackRadius: 3
-    AttackAngle: 180
+    AttackAngle: 360
     AttackOffset: {x: 0, y: 0, z: 0}
     WeaponIndexes: 0000000001000000
     SpawnObj:
@@ -49,27 +50,31 @@ MonoBehaviour:
       Time: 0
       SkipTime: 0.49
     AudioClip: {fileID: 8300000, guid: 6821383a375d63a42b2243b9e5f8a1f0, type: 3}
-    DamgeValue: 0
-    HardTime: 0
-    RepelVelocity: {x: 0, y: 0, z: 0}
-    RepelTime: 0
+    HitData:
+      DamgeValue: 0
+      HardTime: 0.4
+      RepelVelocity: {x: 0, y: 0.3, z: 0.2}
+      RepelTime: 0.4
+      Dowm: 0
     ScreenImpulseValue: 1
     ChromaticAberrationValue: 1
     FreezeFrameTime: 0.05
     ScaleTime: 0.05
-    SkillHitEFConfig: {fileID: 11400000, guid: 3ad1003e22714804d89b0f7ea2414447, type: 2}
+    SkillHitEFConfig: {fileID: 11400000, guid: 8bb4f9493625be14a82e7f7f3533d3d9, type: 2}
   - AttackRadius: 3
-    AttackAngle: 180
+    AttackAngle: 360
     AttackOffset: {x: 0, y: 0, z: 0}
     WeaponIndexes: 0000000001000000
     SpawnObj: []
     AudioClip: {fileID: 8300000, guid: 61c3d9a58dbe4ef44a609e1665ecacff, type: 3}
-    DamgeValue: 0
-    HardTime: 0
-    RepelVelocity: {x: 0, y: 0, z: 0}
-    RepelTime: 0
+    HitData:
+      DamgeValue: 0
+      HardTime: 0.9
+      RepelVelocity: {x: 0, y: 3.08, z: 5}
+      RepelTime: 0.3
+      Dowm: 1
     ScreenImpulseValue: 1
     ChromaticAberrationValue: 1
     FreezeFrameTime: 0.05
     ScaleTime: 0.05
-    SkillHitEFConfig: {fileID: 11400000, guid: 3ad1003e22714804d89b0f7ea2414447, type: 2}
+    SkillHitEFConfig: {fileID: 11400000, guid: 8bb4f9493625be14a82e7f7f3533d3d9, type: 2}

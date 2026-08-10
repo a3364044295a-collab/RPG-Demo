@@ -16,21 +16,23 @@ public class Weapon_Controller : MonoBehaviour
         collider.enabled = false;
         this.enemyTagList = enemyTagList;
         this.onHitAction = onHitAction;
+        collider.isTrigger = false;
     }
 
     public void StartSkillHit()
     {
-        collider.enabled = true;
+        collider.isTrigger = true;
     } 
     
     public void StopSkillHit()
     {
-        collider.enabled = false;
+        collider.isTrigger = false;
         enemyList.Clear();
     }
 
     private void OnTriggerStay(Collider other)
     {
+        if (enemyTagList == null) return;
         //检测打击对象标签
         if (enemyTagList.Contains(other.tag))
         {

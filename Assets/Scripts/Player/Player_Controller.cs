@@ -19,6 +19,7 @@ public class Player_Controller : MonoBehaviour, IStateMachineOwner, ISkillOwner
     [Header("配置")]
     public float gravity = -9.8f;//重力
     public float roteteSpeed = 5;//角色旋转速度
+    public float roteteSpeedForAttack = 10;//角色攻击时旋转速度
     public float walk2RunTransition = 2;//走跑切换速度
     public bool isRunMode = false;//是否处于奔跑模式
     public float walkSpeed = 1;//走路动画播放速度
@@ -34,6 +35,8 @@ public class Player_Controller : MonoBehaviour, IStateMachineOwner, ISkillOwner
 
     private void Start()
     {
+        //锁定鼠标
+        Cursor.lockState = CursorLockMode.Locked;
         Model.Init(this, enemyTagList);//初始化脚步声事件
 
         stateMachine = new StateMachine();//实例化状态机脚本
@@ -79,38 +82,44 @@ public class Player_Controller : MonoBehaviour, IStateMachineOwner, ISkillOwner
         }
     }
     #region 技能相关
-    private SkillConfig currentSkillconfig;
+    public SkillConfig CurrentSkillconfig { get; private set; }
     private int currentHitIndex = 0;
-    private bool canSwitchSkill;
-    public bool CanSwitchSkill { get => canSwitchSkill; set => canSwitchSkill = value; }
+    public bool CanSwitchSkill { get; private set; }
+
+    public Transform ModelTransform => Model.transform;
 
     private List<IHurt> currentHitEnemies = new List<IHurt>();
 
     public void StartAttack(SkillConfig skillConfig)
     {
         CanSwitchSkill = false;//防止立即切换技能
-        currentSkillconfig = skillConfig;
+        CurrentSkillconfig = skillConfig;
         currentHitIndex = 0;
         //播放动画
-        PlayerAnimation(currentSkillconfig.AnimationName);
+        PlayerAnimation(CurrentSkillconfig.AnimationName);
         //技能释放音效
-        PlayerAudio(currentSkillconfig.ReleaseData.AudioClip);
+        PlayerAudio(CurrentSkillconfig.ReleaseData.AudioClip);
         //技能释放物体
         SpawnSkillObject(skillConfig.ReleaseData.SpawnObj);
     }
 
     public void StartSkillHit(int attackDataIndex)
     {
-        if (currentSkillconfig == null || currentSkillconfig.AttackData == null) return;
-        if (attackDataIndex < 0 || attackDataIndex >= currentSkillconfig.AttackData.Length) return;
+        if (CurrentSkillconfig == null || CurrentSkillconfig.AttackData == null || CurrentSkillconfig.AttackData.Length == 0) return;
+
+        if (attackDataIndex < 0 || attackDataIndex >= CurrentSkillconfig.AttackData.Length)
+        {
+            Debug.LogWarning($"StartSkillHit 传入的索引 {attackDataIndex} 超出 AttackData 范围，已使用 0 号配置。", this);
+            attackDataIndex = 0;
+        }
 
         currentHitIndex = attackDataIndex;
         currentHitEnemies.Clear();
 
-        SkillAttackData attackData = currentSkillconfig.AttackData[attackDataIndex];
-        //技能释放音效
+        SkillAttackData attackData = CurrentSkillconfig.AttackData[attackDataIndex];
+        //攻击释放音效
         PlayerAudio(attackData.AudioClip);
-        //技能释放物体
+        //攻击释放物体
         SpawnSkillObjects(attackData.SpawnObj);
         CheckFanHit(attackData);
     }
@@ -257,7 +266,7 @@ public class Player_Controller : MonoBehaviour, IStateMachineOwner, ISkillOwner
     public void OnHit(IHurt target, Vector3 hitPositoin)
     {
         //拿到该段攻击的数据
-        SkillAttackData attackData = currentSkillconfig.AttackData[currentHitIndex];
+        SkillAttackData attackData = CurrentSkillconfig.AttackData[currentHitIndex];
         //生成基于命中配置的效果
         StartCoroutine(DoSkillHitEF(attackData.SkillHitEFConfig, hitPositoin));
         //播放效果类
@@ -265,7 +274,9 @@ public class Player_Controller : MonoBehaviour, IStateMachineOwner, ISkillOwner
         if (attackData.ChromaticAberrationValue != 0) PostProcessManager.Instance.ChromaticAberrationEF(attackData.ChromaticAberrationValue);//色散效果
 
         StartFreezeFrame(attackData.FreezeFrameTime, attackData.ScaleTime);
-        //ToDo:传递伤害数据
+        //传递伤害数据
+        //Todo:传递更多伤害信息
+        target.Hurt(attackData.HitData, this);
     }
 
     private void StartFreezeFrame(float time, float timeScale)
@@ -339,6 +350,6 @@ public class Player_Controller : MonoBehaviour, IStateMachineOwner, ISkillOwner
 
     public SkillAttackData GetAttackData(int attackDataIndex)
     {
-        return currentSkillconfig.AttackData[attackDataIndex];
+        return CurrentSkillconfig.AttackData[attackDataIndex];
     }
 }
