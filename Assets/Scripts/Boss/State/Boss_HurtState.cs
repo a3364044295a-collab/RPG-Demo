@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class Boss_HurtState : BossStateBase
@@ -28,12 +29,19 @@ public class Boss_HurtState : BossStateBase
             switch (hurtState)
             {
                 case HurtChildState.NormalHurt:
+                    boss.OnFootStep();
                     boss.PlayerAnimation("Hurt", 0.05f, true);
                     break;
                 case HurtChildState.Down:
+                    Vector3 targetPosition = source.ModelTransform.position;
+
+                    // 强制目标点与 Boss 处于相同高度
+                    targetPosition.y = boss.ModelTransform.position.y;
+                    boss.ModelTransform.LookAt(targetPosition);
                     boss.PlayerAnimation("Down");
                     break;
                 case HurtChildState.Rise:
+                    boss.OnFootStep();
                     boss.PlayerAnimation("Rise");
                     break;
             }
@@ -60,7 +68,7 @@ public class Boss_HurtState : BossStateBase
     {
         //if (repelCoroutine == null)
         //{
-            boss.characterController.Move(new Vector3(0, -9.8f * Time.deltaTime, 0));
+            boss.CharacterController.Move(new Vector3(0, -9.8f * Time.deltaTime, 0));
         //}
         currHardTime += Time.deltaTime;
 
@@ -74,15 +82,10 @@ public class Boss_HurtState : BossStateBase
                 }
                 break;
             case HurtChildState.Down:
-                Vector3 targetPosition = source.ModelTransform.position;
-
-                // 强制目标点与 Boss 处于相同高度
-                targetPosition.y = boss.ModelTransform.position.y;
-
-                boss.ModelTransform.LookAt(targetPosition);
                 if (currHardTime >= hitData.HardTime && repelCoroutine == null)//硬直时间到了，击飞效果结束了
                 {
                     HurtState = HurtChildState.Rise;
+                    boss.OnFootStep();
                 }
                 break;
             case HurtChildState.Rise:
@@ -110,7 +113,7 @@ public class Boss_HurtState : BossStateBase
 
         while (currTime < time)
         {
-            boss.characterController.Move(veloFromSource / time * Time.deltaTime);
+            boss.CharacterController.Move(veloFromSource / time * Time.deltaTime);
             currTime += Time.deltaTime;
             yield return null;
         }

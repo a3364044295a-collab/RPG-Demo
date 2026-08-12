@@ -52,7 +52,9 @@ public class PlayerWeaponVisibility : MonoBehaviour
     {
         return stateInfo.IsName("JumpStart")
             || stateInfo.IsName("JumpEnd")
-            || stateInfo.IsName("RunStop");
+            || stateInfo.IsName("RunStop")
+            || stateInfo.IsName("RunStop_L")
+            || stateInfo.IsName("RunStop_R");
     }
 
     /// <summary>

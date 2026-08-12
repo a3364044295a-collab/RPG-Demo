@@ -3,24 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Boss_Controller : MonoBehaviour, IHurt, IStateMachineOwner, ISkillOwner
+public class Boss_Controller : CharacterBase
 {
-    [SerializeField] private Boss_Model boss_Model;//模型脚本
-    public Boss_Model Model { get => boss_Model; }//模型脚本的属性
-
-    public Transform ModelTransform => Model.transform;
-
-    private string _currentAnimName; // 记录当前播放的动画名称
-
-    private StateMachine stateMachine;
-    public List<string> enemyTagList;
-    public CharacterController characterController;
-
     private void Start()
     {
-        boss_Model.Init(this, enemyTagList);
-        stateMachine = new StateMachine();
-        stateMachine.Init(this);
+        Init();
         ChangeState(BossState.Idle);
     }
 
@@ -40,7 +27,7 @@ public class Boss_Controller : MonoBehaviour, IHurt, IStateMachineOwner, ISkillO
     }
     public Skill_HitData hitData { get; private set; }
     public ISkillOwner hurtSource { get; private set; }
-    public void Hurt(Skill_HitData hitData, ISkillOwner hurtSource)
+    public override void Hurt(Skill_HitData hitData, ISkillOwner hurtSource)
     {
         this.hitData = hitData;
         this.hurtSource = hurtSource;
@@ -52,7 +39,7 @@ public class Boss_Controller : MonoBehaviour, IHurt, IStateMachineOwner, ISkillO
         // 如果要播放的动画和当前正在播放的一样，直接返回，避免重复调用
         if (!forceReplay && animationName == _currentAnimName) return;
 
-        boss_Model.Animator.CrossFadeInFixedTime(animationName, fixTransitionDuration, 0, 0f);
+        Model.Animator.CrossFadeInFixedTime(animationName, fixTransitionDuration, 0, 0f);
         _currentAnimName = animationName;
     }
     #region UnityEditor
@@ -79,33 +66,4 @@ public class Boss_Controller : MonoBehaviour, IHurt, IStateMachineOwner, ISkillO
 #endif
     #endregion
 
-    public void StartSkillHit(int weaponIndex)
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public void StopSkillHit(int weaponIndex)
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public void SkillCanSwitch()
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public void OnHit(IHurt target, Vector3 hitPositoin)
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public void OnFootStep()
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public SkillAttackData GetAttackData(int attackDataIndex)
-    {
-        throw new System.NotImplementedException();
-    }
 }

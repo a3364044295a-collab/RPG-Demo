@@ -25,7 +25,7 @@ public class Player_MoveState : PlayerStateBase
                     player.PlayerAnimation("Move");
                     break;
                 case MoveChildState.Stop:
-                    player.PlayerAnimation("RunStop");
+                    player.PlayNextRunStopAnimation();
                     break;
             }
         }
@@ -134,9 +134,22 @@ public class Player_MoveState : PlayerStateBase
 
     private void StopOnUpdate()
     {
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+
+
+
         //检测当期玩家的进度，如果播放完毕了，则切换到待机
-        if (CheckAnimationName("RunStop", out float animationTime))
+        if (CheckAnimationName(player.leftRunStopAnimation, out float animationTime)
+            || CheckAnimationName(player.rightRunStopAnimation, out animationTime))
         {
+            // 急停过程中重新按方向键，立刻恢复移动
+            if ((horizontal != 0f || vertical != 0f) && animationTime >= 0.3f)
+            {
+                MoveState = MoveChildState.Move;
+                return;
+            }
+
             if (animationTime >= 1)
             {
                 player.ChangeState(PlayerState.Idle);

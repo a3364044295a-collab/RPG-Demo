@@ -27,7 +27,7 @@ public class Player_SprintState : PlayerStateBase
                     player.Model.SetRootMotionAction(OnRootMotion);
                     break;
                 case SprintChildState.Stop:
-                    player.PlayerAnimation("RunStop", 0.1f);
+                    player.PlayNextRunStopAnimation(0.1f);
                     break;
             }
         }
@@ -143,7 +143,9 @@ public class Player_SprintState : PlayerStateBase
             return;
         }
 
-        if (CheckAnimationName("RunStop", out float animationTime) && animationTime >= 1f)
+        if ((CheckAnimationName(player.leftRunStopAnimation, out float animationTime)
+            || CheckAnimationName(player.rightRunStopAnimation, out animationTime))
+            && animationTime >= 1f)
         {
             player.ChangeState(PlayerState.Idle);
         }
