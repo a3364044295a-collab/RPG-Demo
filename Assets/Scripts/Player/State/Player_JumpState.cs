@@ -1,11 +1,11 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Player_JumpState : PlayerStateBase
 {
     public override void Enter()
     {
         player.PlayerAnimation("JumpStart");
-        //×¢²á¸ùÔË¶¯
+        //æ³¨å†Œæ ¹è¿åŠ¨
         player.Model.SetRootMotionAction(OnRootMotion);
     }
 
@@ -22,20 +22,20 @@ public class Player_JumpState : PlayerStateBase
         //}
 
 
-        //µÚÒ»´ÎÖ´ÐÐUpdateÊ±£¬Ò²Ðíµ±Ç°¶¯»­»¹²»ÊÇJump
-        //È·¶¨µ±Ç°ÊÇJump¶¯»­
+        //ç¬¬ä¸€æ¬¡æ‰§è¡ŒUpdateæ—¶ï¼Œä¹Ÿè®¸å½“å‰åŠ¨ç”»è¿˜ä¸æ˜¯Jump
+        //ç¡®å®šå½“å‰æ˜¯JumpåŠ¨ç”»
         AnimatorStateInfo stateInfo = player.Model.Animator.GetCurrentAnimatorStateInfo(0);
         if (player.Model.Animator.GetCurrentAnimatorStateInfo(0).IsName("JumpStart"))
         {
-            //»ñÈ¡¶¯»­µÄ½ø¶È
+            //èŽ·å–åŠ¨ç”»çš„è¿›åº¦
             float animationProgress = stateInfo.normalizedTime;
-            //Ö»ÔÊÐíÔÚ0.1~0.6µÄ²¥·ÅËÙ¶ÈÏÂ½øÐÐÎ»ÒÆÐý×ª
+            //åªå…è®¸åœ¨0.1~0.6çš„æ’­æ”¾é€Ÿåº¦ä¸‹è¿›è¡Œä½ç§»æ—‹è½¬
             if (animationProgress > 0.1f && animationProgress < 0.6f)
             {
-                // ¸ù¾ÝÊäÈëÅÐ¶ÏË®Æ½ÒÆ¶¯·½Ïò
+                // æ ¹æ®è¾“å…¥åˆ¤æ–­æ°´å¹³ç§»åŠ¨æ–¹å‘
 
 
-                //ToDo£º¹¥»÷¼ì²â
+                //ToDoï¼šæ”»å‡»æ£€æµ‹
             }
             else if (animationProgress >= 0.9f)
             {

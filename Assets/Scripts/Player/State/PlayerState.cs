@@ -5,6 +5,7 @@
     Jump,
     AirDown,
     Roll,
+    Hurt,
     Sprint,
     Attack
 }

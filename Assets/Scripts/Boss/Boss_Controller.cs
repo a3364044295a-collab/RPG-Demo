@@ -1,10 +1,18 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Boss_Controller : CharacterBase
 {
+    public Player_Controller targetPlayer;
+    public NavMeshAgent navMeshAgent;
+    public float walkRange = 5;
+    public float walkSpeed;
+    public float runSpeed;
+    public float standAttackRange;
+
     private void Start()
     {
         Init();
@@ -18,25 +26,39 @@ public class Boss_Controller : CharacterBase
             case BossState.Idle:
                 stateMachine.ChangeState<Boss_IdleState>(reCurrstate);
                 break;
+            case BossState.Walk:
+                stateMachine.ChangeState<Boss_WalkState>(reCurrstate);
+                break;
+            case BossState.Run:
+                stateMachine.ChangeState<Boss_RunState>(reCurrstate);
+                break;
             case BossState.Hurt:
                 stateMachine.ChangeState<Boss_HurtState>(reCurrstate);
                 break;
-            default:
+            case BossState.Attack:
+                stateMachine.ChangeState<Boss_AttackState>(reCurrstate);
                 break;
         }
     }
-    public Skill_HitData hitData { get; private set; }
-    public ISkillOwner hurtSource { get; private set; }
+
     public override void Hurt(Skill_HitData hitData, ISkillOwner hurtSource)
     {
-        this.hitData = hitData;
-        this.hurtSource = hurtSource;
+        base.Hurt(hitData, hurtSource);
         ChangeState(BossState.Hurt, true);
     }
 
+    public override void OnHit(IHurt target, Vector3 hitPositoin)
+    {
+        SkillAttackData attackData = CurrentSkillconfig.AttackData[currentHitIndex];
+        StartCoroutine(DoSkillHitEF(attackData.SkillHitEFConfig, hitPositoin));
+        StartFreezeFrame(attackData.FreezeFrameTime, attackData.ScaleTime);
+        target.Hurt(attackData.HitData, this);
+    }
+
+
     public void PlayerAnimation(string animationName, float fixTransitionDuration = 0.25f, bool forceReplay = false)
     {
-        // Èç¹ûÒª²¥·ÅµÄ¶¯»­ºÍµ±Ç°ÕıÔÚ²¥·ÅµÄÒ»Ñù£¬Ö±½Ó·µ»Ø£¬±ÜÃâÖØ¸´µ÷ÓÃ
+        // å¦‚æœè¦æ’­æ”¾çš„åŠ¨ç”»å’Œå½“å‰æ­£åœ¨æ’­æ”¾çš„ä¸€æ ·ï¼Œç›´æ¥è¿”å›ï¼Œé¿å…é‡å¤è°ƒç”¨
         if (!forceReplay && animationName == _currentAnimName) return;
 
         Model.Animator.CrossFadeInFixedTime(animationName, fixTransitionDuration, 0, 0f);
@@ -47,18 +69,18 @@ public class Boss_Controller : CharacterBase
     [ContextMenu("SetHurtCollider")]
     private void SetHurtCollider()
     {
-        //ÉèÖÃËùÓĞµÄÅö×²ÌåÎªHurtCollider
+        //è®¾ç½®æ‰€æœ‰çš„ç¢°æ’ä½“ä¸ºHurtCollider
         Collider[] colliders = GetComponentsInChildren<Collider>();
         for (int i = 0; i < colliders.Length; i++)
         {
-            //ÅÅ³ıÎäÆ÷
+            //æ’é™¤æ­¦å™¨
             if (colliders[i].GetComponent<Weapon_Controller>() == null)
             {
                 colliders[i].gameObject.layer = LayerMask.NameToLayer("HurtCollider");
             }
         }
 
-        //±ê¼Ç³¡¾°ĞŞ¸Ä
+        //æ ‡è®°åœºæ™¯ä¿®æ”¹
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
     }
 

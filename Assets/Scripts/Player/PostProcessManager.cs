@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -16,24 +16,24 @@ public class PostProcessManager : SingletonMono<PostProcessManager>
     }
 
     /// <summary>
-    /// É«²îĞ§¹û
+    /// è‰²å·®æ•ˆæœ
     /// </summary>
     /// <param name="value"></param>
     public void ChromaticAberrationEF(float value)
     {
-        StopAllCoroutines();//±ÜÃâ¶à´Î´¥·¢
+        StopAllCoroutines();//é¿å…å¤šæ¬¡è§¦å‘
         StartCoroutine(StartChromaticAberrationEF(value));
     }
 
     IEnumerator StartChromaticAberrationEF(float value)
     {
-        //µİÔöµ½value
+        //é€’å¢åˆ°value
         while (chromaticAberration.intensity.value < value)
         {
             yield return null;
             chromaticAberration.intensity.value += Time.deltaTime * speed;
         }
-        //µİ¼õµ½0
+        //é€’å‡åˆ°0
         while (chromaticAberration.intensity.value > 0)
         {
             yield return null;

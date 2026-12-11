@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,7 +16,7 @@ public class StateMachine
     private StateBase currentState;
 
     /// <summary>
-    /// ³õÊ¼»¯
+    /// åˆå§‹åŒ–
     /// </summary>
     /// <param name="owner"></param>
     public void Init(IStateMachineOwner owner)
@@ -25,17 +25,17 @@ public class StateMachine
     }
 
     /// <summary>
-    /// ÇĞ»»×´Ì¬
+    /// åˆ‡æ¢çŠ¶æ€
     /// </summary>
-    /// <typeparam name="T">¾ßÌåÒªÇĞ»»µ½µÄ×´Ì¬ÀàĞÍ</typeparam>
-    /// <param name="reCurrstate">Èç¹û×´Ì¬Ã»±ä£¬ÊÇ·ñĞèÒªË¢ĞÂ×´Ì¬</param>
+    /// <typeparam name="T">å…·ä½“è¦åˆ‡æ¢åˆ°çš„çŠ¶æ€ç±»å‹</typeparam>
+    /// <param name="reCurrstate">å¦‚æœçŠ¶æ€æ²¡å˜ï¼Œæ˜¯å¦éœ€è¦åˆ·æ–°çŠ¶æ€</param>
     /// <returns></returns>
     public bool ChangeState<T>(bool reCurrstate = false) where T : StateBase, new()
     {
-        //×´Ì¬Ò»ÖÂ£¬²»ĞèÒªË¢ĞÂ×´Ì¬
+        //çŠ¶æ€ä¸€è‡´ï¼Œä¸éœ€è¦åˆ·æ–°çŠ¶æ€
         if (HasState && CurrentStateType == typeof(T) && !reCurrstate) return false;
 
-        //ÍË³öµ±Ç°×´Ì¬
+        //é€€å‡ºå½“å‰çŠ¶æ€
         if (currentState != null)
         {
             currentState.Exit();
@@ -44,7 +44,7 @@ public class StateMachine
             MonoManager.Instance.RemoveFixedUpdateListener(currentState.FixedUpdate);
         }
 
-        //½øÈëĞÂ×´Ì¬
+        //è¿›å…¥æ–°çŠ¶æ€
         currentState = GetState<T>();
         currentState.Enter();
         MonoManager.Instance.AddUpdateListener(currentState.Update);
@@ -57,7 +57,7 @@ public class StateMachine
     private StateBase GetState<T>() where T : StateBase, new()
     {
         Type type = typeof(T);
-        //»º´æ×ÖµäÖĞÒÑ¾­´æÔÚ
+        //ç¼“å­˜å­—å…¸ä¸­å·²ç»å­˜åœ¨
         if (!stateDic.TryGetValue(type, out StateBase state))
         {
             state = new T();
@@ -69,7 +69,7 @@ public class StateMachine
     }
 
     /// <summary>
-    /// Í£Ö¹¹¤×÷£¬ÊÍ·Å×ÊÔ´
+    /// åœæ­¢å·¥ä½œï¼Œé‡Šæ”¾èµ„æº
     /// </summary>
     public void Stop()
     {

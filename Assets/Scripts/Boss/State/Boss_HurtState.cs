@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -11,11 +11,11 @@ public class Boss_HurtState : BossStateBase
 
     enum HurtChildState
     {
-        //ÆÕÍ¨ÊÜÉË
+        //æ™®é€šå—ä¼¤
         NormalHurt,
-        //»÷µ¹-Down
+        //å‡»å€’-Down
         Down,
-        //»÷µ¹-Rise
+        //å‡»å€’-Rise
         Rise
     }
 
@@ -35,9 +35,9 @@ public class Boss_HurtState : BossStateBase
                 case HurtChildState.Down:
                     Vector3 targetPosition = source.ModelTransform.position;
 
-                    // Ç¿ÖÆÄ¿±êµãÓë Boss ´¦ÓÚÏàÍ¬¸ß¶È
+                    // å¼ºåˆ¶ç›®æ ‡ç‚¹ä¸ Boss å¤„äºç›¸åŒé«˜åº¦
                     targetPosition.y = boss.ModelTransform.position.y;
-                    boss.ModelTransform.LookAt(targetPosition);
+                    boss.transform.LookAt(targetPosition);
                     boss.PlayerAnimation("Down");
                     break;
                 case HurtChildState.Rise:
@@ -54,8 +54,8 @@ public class Boss_HurtState : BossStateBase
 
         HurtState = hitData.Dowm ? HurtChildState.Down : HurtChildState.NormalHurt;
 
-        //Ó²Ö±
-        //»÷ÍË
+        //ç¡¬ç›´
+        //å‡»é€€
         if (hitData.RepelVelocity != Vector3.zero)
         {
             repelCoroutine = MonoManager.Instance.StartCoroutine(DoRepel(hitData.RepelTime, hitData.RepelVelocity));
@@ -68,28 +68,28 @@ public class Boss_HurtState : BossStateBase
     {
         //if (repelCoroutine == null)
         //{
-            boss.CharacterController.Move(new Vector3(0, -9.8f * Time.deltaTime, 0));
+            boss.CharacterController.Move(new Vector3(0, boss.gravity * Time.deltaTime, 0));
         //}
         currHardTime += Time.deltaTime;
 
         switch (HurtState)
         {
             case HurtChildState.NormalHurt:
-                //Ó²Ö±¼ì²â
-                if (currHardTime >= hitData.HardTime && repelCoroutine == null)//Ó²Ö±Ê±¼äµ½ÁË£¬»÷·ÉĞ§¹û½áÊøÁË
+                //ç¡¬ç›´æ£€æµ‹
+                if (currHardTime >= hitData.HardTime && repelCoroutine == null)//ç¡¬ç›´æ—¶é—´åˆ°äº†ï¼Œå‡»é£æ•ˆæœç»“æŸäº†
                 {
                     boss.ChangeState(BossState.Idle);
                 }
                 break;
             case HurtChildState.Down:
-                if (currHardTime >= hitData.HardTime && repelCoroutine == null)//Ó²Ö±Ê±¼äµ½ÁË£¬»÷·ÉĞ§¹û½áÊøÁË
+                if (currHardTime >= hitData.HardTime && repelCoroutine == null)//ç¡¬ç›´æ—¶é—´åˆ°äº†ï¼Œå‡»é£æ•ˆæœç»“æŸäº†
                 {
                     HurtState = HurtChildState.Rise;
                     boss.OnFootStep();
                 }
                 break;
             case HurtChildState.Rise:
-                //Ó²Ö±¼ì²â
+                //ç¡¬ç›´æ£€æµ‹
                 if (CheckAnimationName("Rise", out float time) && time >= 0.99f)
                 {
                     boss.ChangeState(BossState.Idle);
@@ -100,15 +100,15 @@ public class Boss_HurtState : BossStateBase
     }
 
     /// <summary>
-    /// »÷ÍËĞ­³Ì
+    /// å‡»é€€åç¨‹
     /// </summary>
     /// <returns></returns>
     private IEnumerator DoRepel(float time, Vector3 velocity)
     {
         float currTime = 0;
-        //±ÜÃâ·ÖÄ¸Îª0
+        //é¿å…åˆ†æ¯ä¸º0
         time = time == 0 ? 0.01f : time;
-        //½«Î»ÒÆ·½ÏòĞŞ¸ÄÎªÕë¶Ô¶ÔÊÖµÄ·½Ïò
+        //å°†ä½ç§»æ–¹å‘ä¿®æ”¹ä¸ºé’ˆå¯¹å¯¹æ‰‹çš„æ–¹å‘
         Vector3 veloFromSource = source.ModelTransform.TransformDirection(velocity);
 
         while (currTime < time)

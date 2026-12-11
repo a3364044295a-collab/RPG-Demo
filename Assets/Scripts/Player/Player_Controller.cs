@@ -1,36 +1,34 @@
-using Cinemachine;
+ï»¿using Cinemachine;
 using UnityEngine;
 
 public class Player_Controller : CharacterBase
 {
-    [SerializeField] private CinemachineImpulseSource impulseSource;//Õñ¶¯Ô´
+    [SerializeField] private CinemachineImpulseSource impulseSource;//æŒ¯åŠ¨æº
 
-    #region ÅäÖÃÀàµÄĞÅÏ¢
-    [Header("ÅäÖÃ")]
-    public float gravity = -9.8f;//ÖØÁ¦
-    public float roteteSpeed = 5;//½ÇÉ«Ğı×ªËÙ¶È
-    public float roteteSpeedForAttack = 10;//½ÇÉ«¹¥»÷Ê±Ğı×ªËÙ¶È
-    public float walk2RunTransition = 2;//×ßÅÜÇĞ»»ËÙ¶È
-    public bool isRunMode = false;//ÊÇ·ñ´¦ÓÚ±¼ÅÜÄ£Ê½
-    public float walkSpeed = 1;//×ßÂ·¶¯»­²¥·ÅËÙ¶È
-    public float runSpeed = 1;//ÅÜ²½¶¯»­²¥·ÅËÙ¶È
-    public float jumpPower = 1;//ÌøÔ¾Á¦¶È
-    public float moveSpeedForJump = 1;//ÌøÔ¾Ê±ÒÆ¶¯µÄËÙ¶È
-    public float moveSpeedForAirDown = 1;//ÌøÔ¾Ê±ÏÂ½µÊ±ÒÆ¶¯µÄËÙ¶È
-    [Header("¼±Í£")]
-    public string leftRunStopAnimation = "RunStop_L";//×ó½Å¼±Í£¶¯»­×´Ì¬Ãû
-    public string rightRunStopAnimation = "RunStop_R";//ÓÒ½Å¼±Í£¶¯»­×´Ì¬Ãû
+    #region é…ç½®ç±»çš„ä¿¡æ¯
+    [Header("é…ç½®")]
+    public float roteteSpeed = 5;//è§’è‰²æ—‹è½¬é€Ÿåº¦
+    public float roteteSpeedForAttack = 10;//è§’è‰²æ”»å‡»æ—¶æ—‹è½¬é€Ÿåº¦
+    public float walk2RunTransition = 2;//èµ°è·‘åˆ‡æ¢é€Ÿåº¦
+    public bool isRunMode = false;//æ˜¯å¦å¤„äºå¥”è·‘æ¨¡å¼
+    public float walkSpeed = 1;//èµ°è·¯åŠ¨ç”»æ’­æ”¾é€Ÿåº¦
+    public float runSpeed = 1;//è·‘æ­¥åŠ¨ç”»æ’­æ”¾é€Ÿåº¦
+    public float jumpPower = 1;//è·³è·ƒåŠ›åº¦
+    public float moveSpeedForJump = 1;//è·³è·ƒæ—¶ç§»åŠ¨çš„é€Ÿåº¦
+    public float moveSpeedForAirDown = 1;//è·³è·ƒæ—¶ä¸‹é™æ—¶ç§»åŠ¨çš„é€Ÿåº¦
+    [Header("æ€¥åœ")]
+    public string leftRunStopAnimation = "RunStop_L";//å·¦è„šæ€¥åœåŠ¨ç”»çŠ¶æ€å
+    public string rightRunStopAnimation = "RunStop_R";//å³è„šæ€¥åœåŠ¨ç”»çŠ¶æ€å
     private bool useRightRunStop;
 
-    public SkillConfig[] standAttackConfig;
     #endregion
 
     private void Start()
     {
-        //Ëø¶¨Êó±ê
+        //é”å®šé¼ æ ‡
         Cursor.lockState = CursorLockMode.Locked;
         Init();
-        ChangeState(PlayerState.Idle);//³õÊ¼ÇĞ»»Îª´ı»ú×´Ì¬
+        ChangeState(PlayerState.Idle);//åˆå§‹åˆ‡æ¢ä¸ºå¾…æœºçŠ¶æ€
     }
 
     public float TestValue;
@@ -40,33 +38,36 @@ public class Player_Controller : CharacterBase
     }
 
     /// <summary>
-    /// ÇĞ»»×´Ì¬µÄ·½·¨
+    /// åˆ‡æ¢çŠ¶æ€çš„æ–¹æ³•
     /// </summary>
     /// <param name="playerState"></param>
-    public void ChangeState(PlayerState playerState)
+    public void ChangeState(PlayerState playerState, bool reCurrstate = false)
     {
         switch (playerState)
         {
             case PlayerState.Idle:
-                stateMachine.ChangeState<Player_IdleState>();
+                stateMachine.ChangeState<Player_IdleState>(reCurrstate);
                 break;
             case PlayerState.Move:
-                stateMachine.ChangeState<Player_MoveState>();
+                stateMachine.ChangeState<Player_MoveState>(reCurrstate);
                 break;
             case PlayerState.Jump:
-                stateMachine.ChangeState<Player_JumpState>();
+                stateMachine.ChangeState<Player_JumpState>(reCurrstate);
                 break;
             case PlayerState.AirDown:
-                stateMachine.ChangeState<Player_AirDownState>();
+                stateMachine.ChangeState<Player_AirDownState>(reCurrstate);
                 break;
             case PlayerState.Roll:
-                stateMachine.ChangeState<Player_RollState>();
+                stateMachine.ChangeState<Player_RollState>(reCurrstate);
+                break; 
+            case PlayerState.Hurt:
+                stateMachine.ChangeState<Player_HurtState>(reCurrstate);
                 break;
             case PlayerState.Sprint:
-                stateMachine.ChangeState<Player_SprintState>();
+                stateMachine.ChangeState<Player_SprintState>(reCurrstate);
                 break;
             case PlayerState.Attack:
-                stateMachine.ChangeState<Player_AttackState>();
+                stateMachine.ChangeState<Player_AttackState>(reCurrstate);
                 break;
         }
     }
@@ -77,9 +78,9 @@ public class Player_Controller : CharacterBase
     }
 
     /// <summary>
-    /// ²¥·Å×óÓÒ½Å½»ÌæµÄ¼±Í£¶¯»­¡£
+    /// æ’­æ”¾å·¦å³è„šäº¤æ›¿çš„æ€¥åœåŠ¨ç”»ã€‚
     /// </summary>
-    /// <param name="fixTransitionDuration">ÇĞÈë¼±Í£¶¯»­µÄ¹ı¶ÉÊ±¼ä¡£</param>
+    /// <param name="fixTransitionDuration">åˆ‡å…¥æ€¥åœåŠ¨ç”»çš„è¿‡æ¸¡æ—¶é—´ã€‚</param>
     public void PlayNextRunStopAnimation(float fixTransitionDuration = 0.1f)
     {
         string animationName = useRightRunStop ? rightRunStopAnimation : leftRunStopAnimation;
@@ -90,14 +91,20 @@ public class Player_Controller : CharacterBase
 
     public override void OnHit(IHurt target, Vector3 hitPositoin)
     {
-        //ÄÃµ½¸Ã¶Î¹¥»÷µÄÊı¾İ
+        //æ‹¿åˆ°è¯¥æ®µæ”»å‡»çš„æ•°æ®
         SkillAttackData attackData = CurrentSkillconfig.AttackData[currentHitIndex];
-        //Éú³É»ùÓÚÃüÖĞÅäÖÃµÄĞ§¹û
+        //ç”ŸæˆåŸºäºå‘½ä¸­é…ç½®çš„æ•ˆæœ
         StartCoroutine(DoSkillHitEF(attackData.SkillHitEFConfig, hitPositoin));
         
         StartFreezeFrame(attackData.FreezeFrameTime, attackData.ScaleTime);
-        //´«µİÉËº¦Êı¾İ
-        //Todo:´«µİ¸ü¶àÉËº¦ĞÅÏ¢
+        //ä¼ é€’ä¼¤å®³æ•°æ®
+        //Todo:ä¼ é€’æ›´å¤šä¼¤å®³ä¿¡æ¯
         target.Hurt(attackData.HitData, this);
+    }
+
+    public override void Hurt(Skill_HitData hitData, ISkillOwner hurtSource)
+    {
+        base.Hurt(hitData, hurtSource);
+        ChangeState(PlayerState.Hurt, true);
     }
 }

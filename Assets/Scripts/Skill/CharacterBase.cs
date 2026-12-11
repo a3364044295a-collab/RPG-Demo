@@ -17,6 +17,10 @@ public abstract class CharacterBase : MonoBehaviour, IStateMachineOwner, ISkillO
     public AudioClip[] footStepAudioClips;
     public List<string> enemyTagList;
     protected string _currentAnimName; // 记录当前播放的动画名称
+    public SkillConfig[] standAttackConfig;
+
+    public float gravity = -9.8f;//重力
+
 
     public virtual void Init()
     {
@@ -24,9 +28,13 @@ public abstract class CharacterBase : MonoBehaviour, IStateMachineOwner, ISkillO
 
         stateMachine = new StateMachine();//实例化状态机脚本
         stateMachine.Init(this);//状态机脚本初始化
+        CanSwitchSkill = true;
     }
 
     #region 技能相关
+    public Skill_HitData hitData { get; protected set; }
+    public ISkillOwner hurtSource { get; protected set; }
+
     public SkillConfig CurrentSkillconfig { get; private set; }
     protected int currentHitIndex = 0;
     public bool CanSwitchSkill { get; private set; }
@@ -285,5 +293,7 @@ public abstract class CharacterBase : MonoBehaviour, IStateMachineOwner, ISkillO
 
     public virtual void Hurt(Skill_HitData hitData, ISkillOwner hurtSource)
     {
+        this.hitData = hitData;
+        this.hurtSource = hurtSource;
     }
 }

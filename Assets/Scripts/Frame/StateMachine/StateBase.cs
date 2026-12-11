@@ -1,32 +1,32 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ×´Ì¬»ùÀà
+/// çŠ¶æ€åŸºç±»
 /// </summary>
 public abstract class StateBase
 {
     /// <summary>
-    /// ³õÊ¼»¯£¬Ö»ÔÚ×´Ì¬µÚÒ»´Î´´½¨Ê±µ÷ÓÃ
+    /// åˆå§‹åŒ–ï¼Œåªåœ¨çŠ¶æ€ç¬¬ä¸€æ¬¡åˆ›å»ºæ—¶è°ƒç”¨
     /// </summary>
-    /// <param name="owner">ËŞÖ÷</param>
-    /// <param name="stateType">µ±Ç°Õâ¸ö×´Ì¬´ú±íÊµ¼ÊÃ¶¾ÙµÄintÖµ</param>
+    /// <param name="owner">å®¿ä¸»</param>
+    /// <param name="stateType">å½“å‰è¿™ä¸ªçŠ¶æ€ä»£è¡¨å®é™…æšä¸¾çš„intå€¼</param>
     public virtual void Init(IStateMachineOwner owner)
     {
 
     }
 
     /// <summary>
-    /// ·´³õÊ¼»¯,ÓÃÓÚÏú»ÙÊ±ÊÍ·Å×ÊÔ´
+    /// ååˆå§‹åŒ–,ç”¨äºé”€æ¯æ—¶é‡Šæ”¾èµ„æº
     /// </summary>
     public virtual void UnInit() { }
     /// <summary>
-    /// ×´Ì¬Ã¿´Î½øÈë¶¼Ö´ĞĞÒ»´Î
+    /// çŠ¶æ€æ¯æ¬¡è¿›å…¥éƒ½æ‰§è¡Œä¸€æ¬¡
     /// </summary>
     public virtual void Enter() { }
     /// <summary>
-    /// ×´Ì¬ÍË³öµÄÊ±ºòÖ´ĞĞÒ»´Î
+    /// çŠ¶æ€é€€å‡ºçš„æ—¶å€™æ‰§è¡Œä¸€æ¬¡
     /// </summary>
     public virtual void Exit() { }
     public virtual void Update() { }

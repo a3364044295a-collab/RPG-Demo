@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,96 +6,96 @@ using UnityEngine;
 [CreateAssetMenu(menuName ="Config/Skill")]
 public class SkillConfig : ScriptableObject
 {
-    //¼¼ÄÜµÄ¶¯»­Ãû³Æ
+    //æŠ€èƒ½çš„åŠ¨ç”»åç§°
     public string AnimationName;
     public Skill_ReleaseData ReleaseData;
     public SkillAttackData[] AttackData;
 }
 
 /// <summary>
-/// ¼¼ÄÜÊÍ·ÅÊı¾İ
+/// æŠ€èƒ½é‡Šæ”¾æ•°æ®
 /// </summary>
 [Serializable]
 public class Skill_ReleaseData
 {
-    //²úÉúµÄÁ£×Ó
+    //äº§ç”Ÿçš„ç²’å­
     public Skill_SpawnObj SpawnObj;
-    //¼¼ÄÜÒôĞ§
+    //æŠ€èƒ½éŸ³æ•ˆ
     public AudioClip AudioClip;
-    //¼¼ÄÜĞı×ª
+    //æŠ€èƒ½æ—‹è½¬
     public bool CanRotate;
 }
 
 /// <summary>
-/// ¼¼ÄÜ¹¥»÷Êı¾İ
+/// æŠ€èƒ½æ”»å‡»æ•°æ®
 /// </summary>
 [Serializable]
 public class SkillAttackData
 {
-    [Header("¹¥»÷·¶Î§")]
+    [Header("æ”»å‡»èŒƒå›´")]
     public float AttackRadius = 2f;
     public float AttackAngle = 90f;
     public Vector3 AttackOffset;
 
-    [Tooltip("±¾¶Î¹¥»÷¿ªÆôµÄÎäÆ÷Ë÷Òı")]
+    [Tooltip("æœ¬æ®µæ”»å‡»å¼€å¯çš„æ­¦å™¨ç´¢å¼•")]
     public int[] WeaponIndexes;
-    [Tooltip("²úÉúµÄÁ£×Ó")]
+    [Tooltip("äº§ç”Ÿçš„ç²’å­")]
     public Skill_SpawnObj[] SpawnObj;
-    [Tooltip("¼¼ÄÜÒôĞ§")]
+    [Tooltip("æŠ€èƒ½éŸ³æ•ˆ")]
     public AudioClip AudioClip;
 
-    [Header("ÃüÖĞĞ§¹û")]
+    [Header("å‘½ä¸­æ•ˆæœ")]
     public Skill_HitData HitData;
-    [Tooltip("ÆÁÄ»Õğ¶¯")]
+    [Tooltip("å±å¹•éœ‡åŠ¨")]
     public float ScreenImpulseValue;
-    [Tooltip("É«²îĞ§¹û")]
+    [Tooltip("è‰²å·®æ•ˆæœ")]
     public float ChromaticAberrationValue;
-    [Tooltip("¿¨ÈâĞ§¹û³ÖĞøÊ±¼ä")]
+    [Tooltip("å¡è‚‰æ•ˆæœæŒç»­æ—¶é—´")]
     public float FreezeFrameTime;
-    [Tooltip("ÃüÖĞÊ±Ëõ·ÅÊ±¼ä")]
+    [Tooltip("å‘½ä¸­æ—¶ç¼©æ”¾æ—¶é—´")]
     public float ScaleTime;
-    [Tooltip("ÃüÖĞĞ§¹û")]
+    [Tooltip("å‘½ä¸­æ•ˆæœ")]
     public SkillHitEFConfig SkillHitEFConfig;
 }
 
 /// <summary>
-/// ¼¼ÄÜÃüÖĞÊı¾İ
+/// æŠ€èƒ½å‘½ä¸­æ•°æ®
 /// </summary>
 [Serializable]
 public class Skill_HitData
 {
-    [Tooltip("ÉËº¦ÊıÖµ")]
+    [Tooltip("ä¼¤å®³æ•°å€¼")]
     public float DamgeValue;
-    [Tooltip("Ó²Ö±Ê±¼ä")]
+    [Tooltip("ç¡¬ç›´æ—¶é—´")]
     public float HardTime;
-    [Tooltip("»÷ÍË³Ì¶È")]
+    [Tooltip("å‡»é€€ç¨‹åº¦")]
     public Vector3 RepelVelocity;
-    [Tooltip("»÷·É»÷ÍËµÄ¹ı¶ÉÊ±¼ä")]
+    [Tooltip("å‡»é£å‡»é€€çš„è¿‡æ¸¡æ—¶é—´")]
     public float RepelTime;
-    [Tooltip("ÊÇ·ñ»÷µ¹")]
+    [Tooltip("æ˜¯å¦å‡»å€’")]
     public bool Dowm;
 }
 
 /// <summary>
-/// ¼¼ÄÜ²úÉúµÄÎïÌå
+/// æŠ€èƒ½äº§ç”Ÿçš„ç‰©ä½“
 /// </summary>
 [Serializable]
 public class Skill_SpawnObj
 {
-    //Éú³ÉµÄÔ¤ÖÆÌå
+    //ç”Ÿæˆçš„é¢„åˆ¶ä½“
     public GameObject Prefab;
-    //Éú³ÉµÄÒôĞ§
+    //ç”Ÿæˆçš„éŸ³æ•ˆ
     public AudioClip AudioClip;
-    [Tooltip("¿ÉÑ¡¡£ÌîĞ´½ÇÉ«Ä£ĞÍ×ÓÎïÌåÃû³Æºó£¬Á£×Ó»áÒÔ¸Ã¹ÒµãÎª×ø±êÏµÉú³É¡£Áô¿ÕÔòÊ¹ÓÃ½ÇÉ«Ä£ĞÍ¸ù½Úµã¡£")]
+    [Tooltip("å¯é€‰ã€‚å¡«å†™è§’è‰²æ¨¡å‹å­ç‰©ä½“åç§°åï¼Œç²’å­ä¼šä»¥è¯¥æŒ‚ç‚¹ä¸ºåæ ‡ç³»ç”Ÿæˆã€‚ç•™ç©ºåˆ™ä½¿ç”¨è§’è‰²æ¨¡å‹æ ¹èŠ‚ç‚¹ã€‚")]
     public string AttachPointName;
-    //Î»ÖÃ
+    //ä½ç½®
     public Vector3 Position;
-    //Ğı×ª
+    //æ—‹è½¬
     public Vector3 Rotation;
-    //Ëõ·Å
+    //ç¼©æ”¾
     public Vector3 Scale = Vector3.one;
-    //ÑÓ³ÙÊ±¼ä
+    //å»¶è¿Ÿæ—¶é—´
     public float Time;
-    //Ìø¹ıÌØĞ§Ç°ÃæµÄ¿Õ°×Ê±¼ä
+    //è·³è¿‡ç‰¹æ•ˆå‰é¢çš„ç©ºç™½æ—¶é—´
     public float SkipTime;
 }

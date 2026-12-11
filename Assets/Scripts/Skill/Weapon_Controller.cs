@@ -1,15 +1,15 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Weapon_Controller : MonoBehaviour
 {
-    [SerializeField] private new Collider collider;//ÎäÆ÷Åö×²Ìå
-    private List<string> enemyTagList;//¿ÉÒÔ±»´òµ½µÄ±êÇ©ÁĞ±í
+    [SerializeField] private new Collider collider;//æ­¦å™¨ç¢°æ’ä½“
+    private List<string> enemyTagList;//å¯ä»¥è¢«æ‰“åˆ°çš„æ ‡ç­¾åˆ—è¡¨
 
-    private List<IHurt> enemyList = new List<IHurt>();//ÊÜµ½ÉËº¦µÄÁĞ±í£¬·ÀÖ¹ÖØ¸´ÉËº¦
-    private Action<IHurt, Vector3> onHitAction;//ÊÜµ½ÉËº¦µÄÊÂ¼ş
+    private List<IHurt> enemyList = new List<IHurt>();//å—åˆ°ä¼¤å®³çš„åˆ—è¡¨ï¼Œé˜²æ­¢é‡å¤ä¼¤å®³
+    private Action<IHurt, Vector3> onHitAction;//å—åˆ°ä¼¤å®³çš„äº‹ä»¶
 
     public void Init(List<string> enemyTagList, Action<IHurt, Vector3> onHitAction)
     {
@@ -33,17 +33,17 @@ public class Weapon_Controller : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
         if (enemyTagList == null) return;
-        //¼ì²â´ò»÷¶ÔÏó±êÇ©
+        //æ£€æµ‹æ‰“å‡»å¯¹è±¡æ ‡ç­¾
         if (enemyTagList.Contains(other.tag))
         {
             IHurt enemy = other.GetComponentInParent<IHurt>();
             if (enemy != null && !enemyList.Contains(enemy))
             {
-                Debug.Log("ÎÒ¹¥»÷µ½ÁË!");
-                //Ìí¼Óµ½ÉËº¦ÁĞ±í£¬·ÀÖ¹·´¸´´¥·¢
+                Debug.Log("æˆ‘æ”»å‡»åˆ°äº†!");
+                //æ·»åŠ åˆ°ä¼¤å®³åˆ—è¡¨ï¼Œé˜²æ­¢åå¤è§¦å‘
                 enemyList.Add(enemy);
-                //Í¨ÖªÉÏ¼¶(Ä£ĞÍ²ã)´¦ÀíÃüÖĞ
-                onHitAction?.Invoke(enemy, other.ClosestPoint(transform.position));//ClosestPointÊÇÊäÈëÒ»¸öÊÀ½ç¿Õ¼ä×ø±êµã£¬·µ»Ø¸ÃÅö×²Ìå±íÃæÉÏ£¬¾àÀëÊäÈëµã×î½üµÄÄÇ¸öµãµÄÊÀ½ç×ø±ê
+                //é€šçŸ¥ä¸Šçº§(æ¨¡å‹å±‚)å¤„ç†å‘½ä¸­
+                onHitAction?.Invoke(enemy, other.ClosestPoint(transform.position));//ClosestPointæ˜¯è¾“å…¥ä¸€ä¸ªä¸–ç•Œç©ºé—´åæ ‡ç‚¹ï¼Œè¿”å›è¯¥ç¢°æ’ä½“è¡¨é¢ä¸Šï¼Œè·ç¦»è¾“å…¥ç‚¹æœ€è¿‘çš„é‚£ä¸ªç‚¹çš„ä¸–ç•Œåæ ‡
             }
         }
     }

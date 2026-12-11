@@ -1,5 +1,8 @@
 ﻿public enum BossState
 {
     Idle,
-    Hurt
+    Walk,
+    Run,
+    Hurt,
+    Attack
 }
